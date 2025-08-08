@@ -1,0 +1,170 @@
+Track_Number,Track,Motif_Number,Motif,Character,End
+1,“Requiem For Evita”,1,Requiem,Instrumental,Yes
+2,“Oh What a Circus”,1,Evita Main,Che,No
+2,“Oh What a Circus”,2,Evita Main,Chorus,No
+2,“Oh What a Circus”,3,Evita Main,Che,No 
+2,“Oh What a Circus”,4,Che Sting,Che,No 
+2,“Oh What a Circus”,5,Evita Main,Chorus,No
+2,“Oh What a Circus”,6,Evita Main,Instrumental,No
+2,“Oh What a Circus”,7,Evita Main,Eva Peron,No
+2,“Oh What a Circus”,8,Evita Main,Eva Peron,No
+2,“Oh What a Circus”,8,Evita Main,Chorus,No
+2,“Oh What a Circus”,9,Evita Main,Eva Peron,Yes
+3,“On This Night of a Thousand Stars”,1,Exposition,Che,No
+3,“On This Night of a Thousand Stars”,2,Migaldi Serenade,Migaldi,Yes
+4,“Eva and Migaldi”,1,Exposition,Eva Peron,No
+4,“Eva and Migaldi”,2,Exposition,Migaldi,No
+4,“Eva and Migaldi”,3,Exposition,Che,No
+4,“Eva and Migaldi”,4,Exposition,Migaldi,No
+4,“Eva and Migaldi”,5,I wanna be,Eva Peron,No
+4,“Eva and Migaldi”,6,I wanna be,Chorus,No
+4,“Eva and Migaldi”,7,Exposition,Che,No
+4,“Eva and Migaldi”,8,Exposition,Eva Peron,No
+4,“Eva and Migaldi”,9,Exposition,Migaldi,No
+4,“Eva and Migaldi”,10,Exposition,Eva Peron,Yes
+4,“Eva and Migaldi”,11,I wanna be,Eva Peron,No
+4,“Eva and Migaldi”,12,Would I have done,Eva Peron,Yes
+4,“Eva and Migaldi”,13,Eva Rage,Eva Peron,No
+4,“Eva and Migaldi”,14,Exposition,Che,Yes
+5,"“Eva, Beware of the City”",1,Warning,Migaldi,No
+5,"“Eva, Beware of the City”",2,Up and Down,Eva Peron,No
+5,"“Eva, Beware of the City”",3,I wanna be,Eva Peron,No
+5,"“Eva, Beware of the City”",4,I wanna be,Chorus,No
+5,"“Eva, Beware of the City”",5,Warning,Migaldi,No
+5,"“Eva, Beware of the City”",6,Up and Down,Eva Peron,No
+5,"“Eva, Beware of the City”",7,I wanna be,Eva Peron,No
+5,"“Eva, Beware of the City”",8,I wanna be,Chorus,No
+5,"“Eva, Beware of the City”",9,Warning,Migaldi,No
+5,"“Eva, Beware of the City”",10,Warning,Instrumental,Yes
+6,“Buenos Aires”,1,Bueno Aires,Eva Peron,No
+6,“Buenos Aires”,2,Justification,Eva Peron,No
+6,“Buenos Aires”,3,Elites,Instrumental,No
+6,“Buenos Aires”,4,Bueno Aires,Instrumental,No
+6,“Buenos Aires”,5,Elite sneering,Instrumental,No
+6,“Buenos Aires”,6,Bueno Aires,Instrumental,Yes
+6,“Buenos Aires”,7,Bueno Aires,Eva Peron,Yes
+7,“Good Night and Thank You”,1,Warning,Che,Yes
+7,“Good Night and Thank You”,2,Lover’s lament,Che,No
+7,“Good Night and Thank You”,2,Lover’s lament,Migaldi,No
+7,“Good Night and Thank You”,3,Warning,Che,Yes
+7,“Good Night and Thank You”,4,Lover’s lament,Eva Peron,No
+7,“Good Night and Thank You”,4,Lover’s lament,Che,No
+7,“Good Night and Thank You”,4,Lover’s lament,Chorus,No
+7,“Good Night and Thank You”,5,Warning,Che,Yes
+8,“The Art of the Possible”,1,Endorsement,Eva Peron,Yes
+8,“The Art of the Possible”,2,Peron Chant,Chorus,Yes
+9,“Charity Concert”,1,Migaldi Serenade,Migaldi,Yes
+9,“Charity Concert”,2,Exposition,Eva Peron,Yes
+9,“Charity Concert”,3,Peron Chant,Chorus,No
+9,“Charity Concert”,4,Peron Speech,Juan Peron,No
+9,“Charity Concert”,5,Peron Chant,Chorus,No
+9,“Charity Concert”,6,Exposition,Eva Peron,No
+9,“Charity Concert”,7,Exposition,Juan Peron,Yes
+9,“Charity Concert”,8,Love,Eva Peron,No
+9,“Charity Concert”,9,Love,Juan Peron,Yes
+10,“I'd Be Suprisingly Good for You”,1,Love,Eva Peron,No 
+10,“I'd Be Suprisingly Good for You”,2,Love,Instrumental,No
+10,“I'd Be Suprisingly Good for You”,3,Dice Rolling,Juan Peron,No
+10,“I'd Be Suprisingly Good for You”,4,Love,Eva Peron,No
+10,“I'd Be Suprisingly Good for You”,5,Lover’s lament,Eva Peron,Yes
+10,“I'd Be Suprisingly Good for You”,5,Lover’s lament,Juan Peron,Yes
+11,“Hello and Goodbye”,1,Exposition,Eva Peron,No
+11,“Hello and Goodbye”,2,Bueno Aires,Eva Peron,Yes
+12,“Another Suitcase in Another Hall”,1,Suitcase,Chorus,Yes
+13,“Peron's Latest Flame”,1,Justification,Che,No
+13,“Peron's Latest Flame”,2,Elites,Chorus,No
+13,“Peron's Latest Flame”,3,Justification,Che,No
+13,“Peron's Latest Flame”,4,Shame,Chorus,No
+13,“Peron's Latest Flame”,5,Elite sneering,Chorus,No
+13,“Peron's Latest Flame”,6,Shame,Chorus,No
+13,“Peron's Latest Flame”,7,Elite sneering,Che,No
+13,“Peron's Latest Flame”,8,Elite sneering,Eva Peron,No
+13,“Peron's Latest Flame”,9,Elite sneering,Che,No
+13,“Peron's Latest Flame”,10,Shame,Chorus,No
+13,“Peron's Latest Flame”,11,Elite sneering,Chorus,Yes
+14,“A New Argentina”,1,Dice Rolling,Juan Peron,No
+14,“A New Argentina”,2,Love,Eva Peron,Yes
+14,“A New Argentina”,3,Peron Chant,Chorus,No
+14,“A New Argentina”,4,New Argentina,Che,No
+14,“A New Argentina”,5,Endorsement,Eva Peron,No
+14,“A New Argentina”,6,New Argentina,Che,No
+14,“A New Argentina”,6,New Argentina,Chorus,No
+14,“A New Argentina”,7,Endorsement,Eva Peron,No
+14,“A New Argentina”,8,New Argentina,Che,Yes
+14,“A New Argentina”,8,New Argentina,Chorus,Yes
+14,“A New Argentina”,9,Endorsement,Eva Peron,No
+14,“A New Argentina”,10,New Argentina,Che,Yes
+14,“A New Argentina”,10,New Argentina,Chorus,Yes
+14,“A New Argentina”,11,Up and Down,Eva Peron,No
+14,“A New Argentina”,12,Would I have done,Eva Peron,No
+14,“A New Argentina”,13,New Argentina,Che,Yes
+14,“A New Argentina”,13,New Argentina,Chorus,Yes
+15,“On the Balcony of the Casa Rosada”,1,Peron Speech,Che,No
+15,“On the Balcony of the Casa Rosada”,2,Peron Chant,Chorus,No
+15,“On the Balcony of the Casa Rosada”,3,Peron Speech 2,Juan Peron,No
+15,“On the Balcony of the Casa Rosada”,4,Peron Chant,Chorus,No
+15,“On the Balcony of the Casa Rosada”,5,Peron Speech 2,Che,No
+15,“On the Balcony of the Casa Rosada”,6,Peron Chant,Che,Yes
+16,"“Don't Cry for Me, Argentina”",1,Evita Main,Instrumental,No
+16,"“Don't Cry for Me, Argentina”",2,Evita Main,Eva Peron,No
+16,"“Don't Cry for Me, Argentina”",3,Evita Main,Chorus,No
+16,"“Don't Cry for Me, Argentina”",4,Evita Main,Instrumental,No
+16,"“Don't Cry for Me, Argentina”",5,Exposition,Eva Peron,Yes
+16,"“Don't Cry for Me, Argentina”",6,Elite sneering,Che,No
+16,"“Don't Cry for Me, Argentina”",7,Eva Rage,Eva Peron,Yes
+17,“High Flying Adored”,1,High Flying Adored,Che,No
+17,“High Flying Adored”,2,High Flying Adored,Eva Peron,Yes
+18,“Rainbow High”,1,Up and Down,Eva Peron,No
+18,“Rainbow High”,2,Makeup,Chorus,Yes
+18,“Rainbow High”,3,Makeup,Chorus,Yes
+18,“Rainbow High”,4,Makeup,Chorus,Yes
+18,“Rainbow High”,5,Endorsement,Eva Peron,No
+18,“Rainbow High”,6,Bueno Aires,Eva Peron,Yes
+19,“Rainbow Tour”,1,Peron Speech,Juan Peron,Yes
+19,“Rainbow Tour”,2,Exposition,Eva Peron,No
+19,“Rainbow Tour”,3,Exposition,Chorus,Yes
+19,“Rainbow Tour”,4,Endorsement,Instrumental,Yes
+20,"“The Actress Hasn't Learned the Lines (You'd Like to Hear)""",1,Elite sneering,Chorus,No
+20,"""The Actress Hasn't Learned the Lines (You'd Like to Hear)""",2,Actress,Eva Peron,No 
+20,"""The Actress Hasn't Learned the Lines (You'd Like to Hear)""",3,Suitcase,Eva Peron,No
+20,"""The Actress Hasn't Learned the Lines (You'd Like to Hear)""",4,Che’s questioning,Che,Yes
+21,“Santa Evita”,1,Evita Main,Chorus,No
+21,“Santa Evita”,2,Che’s questioning,Che,Yes
+22,"""Waltz for Eva and Che""",1,Waltz,Eva Peron,Yes
+22,"""Waltz for Eva and Che""",1,Waltz,Che,Yes
+22,"""Waltz for Eva and Che""",2,Waltz,Eva Peron,Yes
+22,"""Waltz for Eva and Che""",2,Waltz,Che,Yes
+22,"""Waltz for Eva and Che""",3,Justification,Eva Peron,No
+22,"""Waltz for Eva and Che""",4,Justification,Instrumental,Yes
+23,"""She is a Diamond""",1,Shame,Chorus,Yes
+23,"""She is a Diamond""",2,Diamond,Juan Peron,No
+23,"""She is a Diamond""",3,Diamond,Chorus,Yes
+24,"""Dice are Rolling""",1,Dice Rolling,Juan Peron,Yes
+24,"""Dice are Rolling""",2,Exposition,Eva Peron,Yes
+24,"""Dice are Rolling""",3,Diamond,Juan Peron,No
+24,"""Dice are Rolling""",4,Waltz,Eva Peron,Yes
+24,"""Dice are Rolling""",5,Che’s questioning,Instrumental,Yes
+24,"""Dice are Rolling""",6,Love,Instrumental,No
+24,"""Dice are Rolling""",8,Suitcase,Juan Peron,No
+24,"""Dice are Rolling""",9,Suitcase,Eva Peron,No
+24,"""Dice are Rolling""",10,Suitcase,Juan Peron,Yes
+25,"""Eva's Final Broadcast""",1,Peron Speech 2,Instrumental,No
+25,"""Eva's Final Broadcast""",2,Che’s questioning,Che,No
+25,"""Eva's Final Broadcast""",3,Exposition,Che,No
+25,"""Eva's Final Broadcast""",4,Actress,Eva Peron,No
+25,"""Eva's Final Broadcast""",5,Evita Main,Eva Peron,Yes
+26,"""Montage""",1,Evita Main,Che,No
+26,"""Montage""",2,Warning,Migaldi,No
+26,"""Montage""",3,Eva Rage,Eva Peron,No
+26,"""Montage""",4,Love,Eva Peron,No
+26,"""Montage""",5,New Argentina,Chorus,No
+26,"""Montage""",6,High Flying Adored,Instrumental,No
+26,"""Montage""",7,High Flying Adored,Juan Peron,No
+26,"""Montage""",8,Evita Main,Chorus,No
+26,"""Montage""",9,Che Sting,Che,No
+26,"""Montage""",10,Evita Main,Chorus,No
+26,"""Montage""",11,Che Sting,Che,Yes
+27,“Lament”,1,Requiem,Eva Peron,No
+27,“Lament”,2,Requiem,Instrumental,No
+27,“Lament”,3,Requiem,Eva Peron,No
+27,“Lament”,4,Makeup,Chorus,Yes

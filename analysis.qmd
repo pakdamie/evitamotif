@@ -1,0 +1,84 @@
+---
+title: "Untitled"
+format: html
+---
+Packages that I need
+```{python}
+import csv
+import pandas as pd
+import itertools
+from plotnine import *
+import numpy as np
+```
+
+```{python}
+df = pd.read_csv('evita_motif.csv')
+```
+
+# How much unique characters are there?
+
+```{python}
+df['Character'].nunique()
+```
+
+# How much motifs are there?
+
+```{python}
+df['Motif'].nunique()
+```
+
+```{python}
+top_10_motifs = (
+    df['Motif']
+    .value_counts()
+    .nlargest(10)
+    .rename_axis('Motif')
+    .reset_index(name='Count')
+)
+
+
+order = top_10_motifs.sort_values('Count', ascending=False)['Motif']
+top_10_motifs['Motif'] = pd.Categorical(top_10_motifs['Motif'], categories=order, ordered=True)
+```
+
+Graphing it out
+
+I have it in plotnine because I'm a ggplot girlie. 
+```{python}
+(
+    ggplot(top_10_motifs, aes("Motif", "Count"))
+    + geom_bar(stat = 'identity', fill= 'pink') +
+    xlab("Musical Motif") + 
+    ylab("Count") + 
+    theme_classic() + 
+    theme(axis_text_x= element_text(angle = 45, hjust =1))
+)
+
+```
+
+# What is the number of unique motifs per character? Specifically, Eva Peron, Che, and Juan Peron
+
+```{python}
+character_motif = df.groupby('Character')['Motif'].value_counts()
+character_motif_df = character_motif.rename_axis(('Character','Motif')).reset_index(name='Count')
+
+categories = ["Eva Peron", "Che", "Juan Peron", "Migaldi", "Chorus", "Instrumental"]
+reversed_categories = categories[::-1]
+character_motif_df["Character"] = pd.Categorical(character_motif_df['Character'],
+ categories=reversed_categories, ordered=True)
+```
+
+
+
+```{python}
+(
+    ggplot(character_motif_df, aes(y = 'Character', x = 'Motif', fill = 'Count')) +
+    geom_tile(color = "black",size = 1.2) + 
+    coord_equal() +
+    theme_classic() + 
+    theme(axis_text_x= element_text(angle = 90),
+    legend_position = "top")
+)
+```
+
+#What is the probability?

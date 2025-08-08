@@ -1,0 +1,231 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 100%;
+                 background-color: #ad2524;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"font": {"color": "white"}, "group": "Eva_Peron", "id": "Exposition", "label": "Exposition", "shape": "dot", "size": 33.72781065088758}, {"font": {"color": "white"}, "group": "Chorus", "id": "Evita Main", "label": "Evita Main", "shape": "dot", "size": 31.952662721893493}, {"font": {"color": "white"}, "group": "Che", "id": "New Argentina", "label": "New Argentina", "shape": "dot", "size": 17.75147928994083}, {"font": {"color": "white"}, "group": "Chorus", "id": "Elite sneering", "label": "Elite sneering", "shape": "dot", "size": 14.201183431952662}, {"font": {"color": "white"}, "group": "Migaldi", "id": "Warning", "label": "Warning", "shape": "dot", "size": 14.201183431952662}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Love", "label": "Love", "shape": "dot", "size": 14.201183431952662}, {"font": {"color": "white"}, "group": "Chorus", "id": "Peron Chant", "label": "Peron Chant", "shape": "dot", "size": 12.42603550295858}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "I wanna be", "label": "I wanna be", "shape": "dot", "size": 12.42603550295858}, {"font": {"color": "white"}, "group": "Che", "id": "Lover\u2019s lament", "label": "Lover\u2019s lament", "shape": "dot", "size": 12.42603550295858}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Bueno Aires", "label": "Bueno Aires", "shape": "dot", "size": 10.650887573964498}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Endorsement", "label": "Endorsement", "shape": "dot", "size": 10.650887573964498}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Justification", "label": "Justification", "shape": "dot", "size": 8.875739644970414}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Waltz", "label": "Waltz", "shape": "dot", "size": 8.875739644970414}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Suitcase", "label": "Suitcase", "shape": "dot", "size": 8.875739644970414}, {"font": {"color": "white"}, "group": "Chorus", "id": "Shame", "label": "Shame", "shape": "dot", "size": 7.100591715976331}, {"font": {"color": "white"}, "group": "Che", "id": "High Flying Adored", "label": "High Flying Adored", "shape": "dot", "size": 7.100591715976331}, {"font": {"color": "white"}, "group": "Chorus", "id": "Makeup", "label": "Makeup", "shape": "dot", "size": 7.100591715976331}, {"font": {"color": "white"}, "group": "Che", "id": "Che\u2019s questioning", "label": "Che\u2019s questioning", "shape": "dot", "size": 7.100591715976331}, {"font": {"color": "white"}, "group": "Instrumental", "id": "Requiem", "label": "Requiem", "shape": "dot", "size": 7.100591715976331}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Up and Down", "label": "Up and Down", "shape": "dot", "size": 7.100591715976331}, {"font": {"color": "white"}, "group": "Juan_Peron", "id": "Dice Rolling", "label": "Dice Rolling", "shape": "dot", "size": 5.325443786982249}, {"font": {"color": "white"}, "group": "Juan_Peron", "id": "Peron Speech", "label": "Peron Speech", "shape": "dot", "size": 5.325443786982249}, {"font": {"color": "white"}, "group": "Juan_Peron", "id": "Peron Speech 2", "label": "Peron Speech 2", "shape": "dot", "size": 5.325443786982249}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Eva Rage", "label": "Eva Rage", "shape": "dot", "size": 5.325443786982249}, {"font": {"color": "white"}, "group": "Che", "id": "Che Sting", "label": "Che Sting", "shape": "dot", "size": 5.325443786982249}, {"font": {"color": "white"}, "group": "Juan_Peron", "id": "Diamond", "label": "Diamond", "shape": "dot", "size": 5.325443786982249}, {"font": {"color": "white"}, "group": "Instrumental", "id": "Elites", "label": "Elites", "shape": "dot", "size": 3.5502958579881656}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Would I have done", "label": "Would I have done", "shape": "dot", "size": 3.5502958579881656}, {"font": {"color": "white"}, "group": "Eva_Peron", "id": "Actress", "label": "Actress", "shape": "dot", "size": 3.5502958579881656}, {"font": {"color": "white"}, "group": "Migaldi", "id": "Migaldi Serenade", "label": "Migaldi Serenade", "shape": "dot", "size": 3.5502958579881656}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "black", "from": "Requiem", "to": "Makeup", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Evita Main", "to": "Che Sting", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Evita Main", "to": "Exposition", "width": 0.15384615384615385}, {"arrows": "to", "color": "black", "from": "Evita Main", "to": "Warning", "width": 0.3333333333333333}, {"arrows": "to", "color": "black", "from": "Evita Main", "to": "Che\u2019s questioning", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Che Sting", "to": "Evita Main", "width": 0.2857142857142857}, {"arrows": "to", "color": "black", "from": "Exposition", "to": "Migaldi Serenade", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Exposition", "to": "I wanna be", "width": 0.3333333333333333}, {"arrows": "to", "color": "black", "from": "Exposition", "to": "Bueno Aires", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Exposition", "to": "Actress", "width": 1.0}, {"arrows": "to", "color": "black", "from": "I wanna be", "to": "Exposition", "width": 0.15384615384615385}, {"arrows": "to", "color": "black", "from": "I wanna be", "to": "Would I have done", "width": 1.0}, {"arrows": "to", "color": "black", "from": "I wanna be", "to": "Warning", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Would I have done", "to": "New Argentina", "width": 0.2857142857142857}, {"arrows": "to", "color": "black", "from": "Eva Rage", "to": "Exposition", "width": 0.15384615384615385}, {"arrows": "to", "color": "black", "from": "Eva Rage", "to": "Love", "width": 0.4}, {"arrows": "to", "color": "black", "from": "Warning", "to": "Eva Rage", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Warning", "to": "Up and Down", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Up and Down", "to": "I wanna be", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Up and Down", "to": "Would I have done", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Up and Down", "to": "Makeup", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Bueno Aires", "to": "Justification", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Bueno Aires", "to": "Elite sneering", "width": 0.3333333333333333}, {"arrows": "to", "color": "black", "from": "Justification", "to": "Elites", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Justification", "to": "Shame", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Elites", "to": "Bueno Aires", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Elites", "to": "Justification", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Elite sneering", "to": "Eva Rage", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Elite sneering", "to": "Bueno Aires", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Elite sneering", "to": "Shame", "width": 1.3333333333333333}, {"arrows": "to", "color": "black", "from": "Elite sneering", "to": "Actress", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Lover\u2019s lament", "to": "Warning", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Endorsement", "to": "Bueno Aires", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Endorsement", "to": "New Argentina", "width": 0.8571428571428571}, {"arrows": "to", "color": "black", "from": "Peron Chant", "to": "Exposition", "width": 0.15384615384615385}, {"arrows": "to", "color": "black", "from": "Peron Chant", "to": "Peron Speech", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Peron Chant", "to": "New Argentina", "width": 0.2857142857142857}, {"arrows": "to", "color": "black", "from": "Peron Chant", "to": "Peron Speech 2", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Peron Speech", "to": "Peron Chant", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Love", "to": "Lover\u2019s lament", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Love", "to": "Dice Rolling", "width": 2.0}, {"arrows": "to", "color": "black", "from": "Love", "to": "Suitcase", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Love", "to": "New Argentina", "width": 0.2857142857142857}, {"arrows": "to", "color": "black", "from": "Dice Rolling", "to": "Love", "width": 0.8}, {"arrows": "to", "color": "black", "from": "Suitcase", "to": "Che\u2019s questioning", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Shame", "to": "Elite sneering", "width": 1.0}, {"arrows": "to", "color": "black", "from": "New Argentina", "to": "Endorsement", "width": 2.0}, {"arrows": "to", "color": "black", "from": "New Argentina", "to": "High Flying Adored", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "Peron Speech 2", "to": "Peron Chant", "width": 1.0}, {"arrows": "to", "color": "black", "from": "Peron Speech 2", "to": "Che\u2019s questioning", "width": 0.6666666666666666}, {"arrows": "to", "color": "black", "from": "High Flying Adored", "to": "Evita Main", "width": 0.14285714285714285}, {"arrows": "to", "color": "black", "from": "Actress", "to": "Evita Main", "width": 0.14285714285714285}, {"arrows": "to", "color": "black", "from": "Actress", "to": "Suitcase", "width": 0.5}, {"arrows": "to", "color": "black", "from": "Che\u2019s questioning", "to": "Exposition", "width": 0.15384615384615385}, {"arrows": "to", "color": "black", "from": "Diamond", "to": "Waltz", "width": 2.0}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"color": "white"}}, "groups": {"Chorus": {"color": {"background": "#BAA78C", "border": "#BAA78C"}, "borderWidth": 2}, "Che": {"color": {"background": "#13a564", "border": "#13a564"}, "borderWidth": 2}, "Migaldi": {"color": {"background": "#FFBDD3", "border": "#FFBDD3"}, "borderWidth": 2}, "Instrumental": {"color": {"background": "#e23e10", "border": "#e23e10"}, "borderWidth": 2}, "Juan_Peron": {"color": {"background": "#518ec7", "border": "#518ec7"}, "borderWidth": 2}, "Eva_Peron": {"color": {"background": "#f1bd52", "border": "black"}, "borderWidth": 2}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    <img src="itsameevita.png" alt="Logo" style="position: fixed; bottom : 0px; right: 1vw; width: 25vw; height: auto; z-index: 1; style="transform: scaleX(-1);">
+<div style="
+    position: absolute;
+    top: 2vh;
+    left: 0.5vw;
+    z-index: 9999;
+    color: white;
+    padding: 1vh 1vw;
+    border-radius: 0.5em;
+    font-size: clamp(1.5rem, 5vw, 3.5rem);
+    text-align: left;
+    font-family: sans-serif;
+
+">
+   The musical motifs of Evita 
+</div>
+
+<script>
+  var audioMap = {
+    'Requiem': new Audio('requiem.wav'),
+    'Evita Main': new Audio('evita_main.wav'),
+    'Che Sting': new Audio('chesting.wav'),
+    'Exposition': new Audio('exposition.wav'),
+    'Migaldi Serenade': new Audio('migaldiserenade.wav'),
+    'I wanna be': new Audio('iwannabe.wav'),
+    'Would I have done': new Audio('wouldihavedone.wav'),
+    'Eva Rage': new Audio('evarage.wav'),
+    'Warning': new Audio('warning.wav'),
+    'Up and Down': new Audio('upanddown.wav'),
+    'Bueno Aires': new Audio('buenoaires.wav'),
+    'Justification': new Audio('justification.wav'),
+    'Elites': new Audio('elites.wav'),
+    'Elite sneering': new Audio('elite_sneering.wav'),
+    'Lover’s lament': new Audio('loverslament.wav'),
+    'Endorsement': new Audio('endorsement.wav'),
+    'Peron Chant': new Audio('peronchant.wav'),
+    'Peron Speech': new Audio('peronspeech.wav'),
+    'Love': new Audio('love.wav'),
+    'Dice Rolling': new Audio('dice_rolling.wav'),
+    'Suitcase': new Audio('suitcase.wav'),
+    'Shame': new Audio('shame.wav'),
+    'New Argentina': new Audio('newargentina.wav'),
+    'Peron Speech 2': new Audio('peronspeech2.wav'),
+    'High Flying Adored': new Audio('highflyingadored.wav'),
+    'Makeup': new Audio('makeup.wav'),
+    'Actress': new Audio('actress.wav'),
+    "Che's questioning": new Audio('questioning.wav'),
+    'Waltz': new Audio('waltz.wav'),
+    'Diamond': new Audio('diamond.wav')
+  };
+
+  network.on("click", function(params) {
+    if (params.nodes.length > 0) {
+      var clickedNode = params.nodes[0];
+
+      // Stop all audios
+      for (var key in audioMap) {
+        if (audioMap.hasOwnProperty(key)) {
+          audioMap[key].pause();
+          audioMap[key].currentTime = 0;
+        }
+      }
+
+      // Play the clicked node's audio (if it exists)
+      if (audioMap.hasOwnProperty(clickedNode)) {
+        audioMap[clickedNode].play();
+      }
+    }
+  });
+</script>
+
+<div style="
+        position: absolute;
+    top: 12vh;
+    left: 1w;
+    z-index: 9999;
+    color: white;
+    padding: 1vh 2vw;
+    border-radius: 8px;
+    font-size: clamp(0.65rem, 1.2vw, 0.9rem);
+    font-family: sans-serif;
+    width: 90%;
+    max-width: 55ch;
+    line-height: 1.5;
+    box-sizing: border-box;
+">
+<p>
+<em>She had her moments—she had some style <br>
+The best show in town was the crowd <br>
+Outside the Casa Rosada crying "Eva Perón!" <br></em> <br> Chronicling the life of Eva Perón, Andrew Lloyd Webber's rock opera <em>Evita</em> premiered in 1976 to both critical and commercial acclaim. 
+Here, I identify the different motifs that appear across the musical numbers. Sometimes, motifs can connect to other motifs like a chain. By using a directed network, the nodes represent the thirty identified motifs, and the
+links represent the motifs that are connected. The size of each node indicates the number of times the motif would appear, while the edge connections reflect transitions between motifs with bolder lines indicating
+greater transitions between the motifs. Clicking on the motif would play an example of the motif. This was created using Pyvis!
+</p>
+</div>
+
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background-color: #ad2524;
+    border: none;
+  }
+</style>
+</body>
+</html>
